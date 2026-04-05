@@ -1,0 +1,11 @@
+import IORedis from 'ioredis';
+import dotenv from 'dotenv';
+
+
+dotenv.config();
+
+export const redisConnection = new IORedis({
+    host: 'localhost',
+    port:  '6379',
+    maxRetriesPerRequest: null, // Required by BullMQ
+});
